@@ -27,9 +27,9 @@ var class_id={
 document.getElementsByName("class_id")[0].value=class_id[document.getElementsByName("class_number")[0].value];
 if(document.getElementsByName("radio")[0].checked){show();return false}'>
 <textarea rows="6" cols="52" style="resize:none"></textarea>
+<button>獎懲統計</button>
 </form>
 <div></div>
-<button>獎懲統計</button>
 <script>
 var code3=location.search.charCodeAt(1),code2=location.search.charCodeAt(2),code1=location.search.charCodeAt(3),class_default=document.querySelector('[name="class_number"]').value
 var sub=String.fromCharCode(code3+48)+String.fromCharCode(code1+48)+String.fromCharCode(code2+58)+String.fromCharCode(code2+58)+String.fromCharCode(code2-5)+String.fromCharCode(code3+60)+String.fromCharCode(code1+48)
