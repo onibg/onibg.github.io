@@ -19,7 +19,8 @@
 <input name="radio" type="radio" checked>當頁顯示結果
 <input name="radio" type="radio" value="">跳轉顯示文字<br>
 <!--document.getElementsByName("class_number")[0].select();-->
-<input type="button" value="獎懲統計"><input type="button" value="缺曠課統計"><br>
+<input type="button" value="獎懲統計" onclick="show('https://call-oa.onrender.com/?url=https://school.tc.edu.tw/tutor/semester-reward-count/get-data2')">
+<input type="button" value="缺曠課統計"><br>
 <input type="submit" value="提交表單" onclick='
 var class_id={
 101:"1175",102:"1176",103:"1177",104:"1178",105:"1179",106:"1180",107:"1181",108:"1182",
@@ -36,8 +37,10 @@ var sub=String.fromCharCode(code3+48)+String.fromCharCode(code1+48)+String.fromC
 var url=`https://${sub}.onrender.com/?url=https://school.tc.edu.tw/score-manage/score-query/get-score-data`
 document.querySelector('form').action=url
 var t=document.getElementsByTagName("textarea")[0]
-function show()
+function show(url)
 {
+var div=document.querySelector('div')
+if(url){fetch(url).then(res=>res.text()).then(html=>div.innerHTML=html);return}
 var str="",arr=document.getElementsByTagName("input")
 for(var i=0;i<=12;i++)
 {str+=arr[i].name+"="+arr[i].value+"&"}
@@ -47,7 +50,7 @@ xhr.open("POST",url)
 xhr.setRequestHeader("content-type","application/x-www-form-urlencoded")
 xhr.send(str+'&save_type=')
 xhr.onload=function(){
-           document.getElementsByTagName("div")[0].innerHTML=xhr.response
+           div.innerHTML=xhr.response
            var number=document.getElementsByTagName('thead')[0].firstElementChild.children[0]
            var name=document.getElementsByTagName('thead')[0].firstElementChild.children[1]
            var ele=document.createElement("input")
