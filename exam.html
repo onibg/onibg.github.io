@@ -40,7 +40,16 @@ var t=document.getElementsByTagName("textarea")[0]
 function show(link)
 {
 var div=document.querySelector('div')
-if(link){fetch(link).then(res=>res.text()).then(html=>div.innerHTML=html);return}
+if(link){fetch(link).then(res=>res.text()).then(html=>{
+ const remote= new DOMParser().parseFromString(html,'text/html')
+ remote.querySelector('link').remove()//移除<link>避免讀取遠端不存在的style
+
+//div.innerHTML = remote.body.innerHTML;
+
+div.innerHTML=html
+
+
+});return}
 var str="",arr=document.getElementsByTagName("input")
 for(var i=0;i<=12;i++)
 {str+=arr[i].name+"="+arr[i].value+"&"}
