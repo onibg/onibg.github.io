@@ -105,7 +105,7 @@ xhr.onload=function(){
             {
              checksIndex.forEach((value,x)=>{
               if(!arr[x].checked){
-               if(y<0)yArr[value]=thead.firstElementChild.children[x].textContent.trim()
+               if(y<0)yArr[value]=thead.firstElementChild.children[x].textContent.trim().slice(0,2)
                else yArr[value]=tbody.children[y].children[x].innerText
               }
              })
