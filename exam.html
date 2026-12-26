@@ -57,8 +57,9 @@ xhr.setRequestHeader("content-type","application/x-www-form-urlencoded")
 xhr.send(str+'&save_type=')
 xhr.onload=function(){
            div.innerHTML=xhr.response
-           var number=document.getElementsByTagName('thead')[0].firstElementChild.children[0]
-           var name=document.getElementsByTagName('thead')[0].firstElementChild.children[1]
+           const thead=document.querySelector('thead')
+           var number=thead.firstElementChild.children[0]
+           var name=thead.firstElementChild.children[1]
            var ele=document.createElement("input")
            ele.setAttribute("class","chkBtn");ele.setAttribute("type","checkbox");ele.setAttribute("checked",true)
            var copyEle=number.appendChild(ele).cloneNode(true)//複製新的一個元素物件，拷貝所有屬性和值cloneNode()接受一個可選值為true或false的參數。true表示克隆元素和它的所有子節點，false表示克隆元素但不包含它的子節點。
@@ -100,17 +101,19 @@ xhr.onload=function(){
             t.value=""
             if(!arr[index].checked)checksIndex[index]=sum++
             const yArr=[]
-            for(let y=0;y<tbody.children.length;y++)
+            for(let y=-1;y<tbody.children.length;y++)
             {
              checksIndex.forEach((value,x)=>{
               if(!arr[x].checked){
-               yArr[value]=tbody.children[y].children[x].innerText
+               if(y<0)yArr[value]=thead.firstElementChild.children[x].textContent
+               else yArr[value]=tbody.children[y].children[x].innerText
               }
              })
              let str=yArr.filter(value=>value!==undefined).join('\t')
              if(str)t.value+=str+'\n'
             }
-            t.select()
+          //t.select()
+            t.setSelectionRange(t.value.indexOf('\n')+1,t.value.length)
             document.execCommand("copy")
            }//checkAll()
                      }
