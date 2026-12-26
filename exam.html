@@ -107,7 +107,8 @@ xhr.onload=function(){
                yArr[value]=tbody.children[y].children[x].innerText
               }
              })
-             t.value+=yArr.filter(value=>value!==undefined).join('\t')+'\n'
+             let str=yArr.filter(value=>value!==undefined).join('\t')
+             if(str)t.value+=str+'\n'
             }
             t.select()
             document.execCommand("copy")
