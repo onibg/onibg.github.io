@@ -67,8 +67,8 @@ xhr.onload=function(){
            const checksIndex=[]
            for(var sum=0,L=arr.length;sum<L;sum++)
            {
-            checksIndex[i]=i
-            arr[i].addEventListener("change",function(){checkAll(i)})
+            checksIndex[sum]=sum
+            arr[sum].addEventListener("change",function(){checkAll(sum)})
            }
          /*{arr[i].addEventListener("change",
            function(e){
