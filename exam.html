@@ -105,7 +105,7 @@ xhr.onload=function(){
             {
              checksIndex.forEach((value,x)=>{
               if(!arr[x].checked){
-               if(y<0)yArr[value]=thead.firstElementChild.children[x].textContent
+               if(y<0)yArr[value]=thead.firstElementChild.children[x].textContent.trim()
                else yArr[value]=tbody.children[y].children[x].innerText
               }
              })
@@ -114,6 +114,7 @@ xhr.onload=function(){
             }
           //t.select()
             t.setSelectionRange(t.value.indexOf('\n')+1,t.value.length)
+            t.focus()
             document.execCommand("copy")
            }//checkAll()
                      }
