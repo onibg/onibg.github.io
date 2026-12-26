@@ -42,7 +42,7 @@ function show(link)
 var div=document.querySelector('div')
 if(link){
  link=`https://${sub}.onrender.com/?url=`+link
- if(document.querySelector('[name="radio"]').checked)location.href=link
+ if(!document.querySelector('[name="radio"]').checked)location.href=link
  else
  fetch(link).then(res=>res.text()).then(html=>{
  const remote=new DOMParser().parseFromString(html,'text/html')
