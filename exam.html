@@ -96,7 +96,7 @@ xhr.onload=function(){
                   'https://school.tc.edu.tw/tutor/tutor-absent-detail/get-student-data?start_date=2026-07-24&end_date=2027-01-31&select_stu_all=1&id='+student_id[index])
             })
            }
-           function checkAll(index){
+           function checkAll(index){console.log(index)
             t.value=""
             if(!arr[index].checked)checksIndex[index]=sum++
             const yArr=[]
