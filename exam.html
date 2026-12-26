@@ -63,12 +63,12 @@ xhr.onload=function(){
            ele.setAttribute("class","chkBtn");ele.setAttribute("type","checkbox");ele.setAttribute("checked",true)
            var copyEle=number.appendChild(ele).cloneNode(true)//複製新的一個元素物件，拷貝所有屬性和值cloneNode()接受一個可選值為true或false的參數。true表示克隆元素和它的所有子節點，false表示克隆元素但不包含它的子節點。
            name.appendChild(copyEle)
-           var arr=document.getElementsByClassName("chkBtn"),tbody=document.getElementsByTagName("tbody")[0]
+           var arr=document.getElementsByClassName("chkBtn"),tbody=document.getElementsByTagName("tbody")[0],sum=arr.length
            const checksIndex=[]
-           for(var sum=0,L=arr.length;sum<L;sum++)
+           for(let i=0,L=arr.length;i<L;i++)
            {
-            checksIndex[sum]=sum
-            arr[sum].addEventListener("change",function(){checkAll(sum)})
+            checksIndex[i]=i
+            arr[i].addEventListener("change",function(){checkAll(i)})
            }
          /*{arr[i].addEventListener("change",
            function(e){
@@ -96,7 +96,7 @@ xhr.onload=function(){
                   'https://school.tc.edu.tw/tutor/tutor-absent-detail/get-student-data?start_date=2026-07-24&end_date=2027-01-31&select_stu_all=1&id='+student_id[index])
             })
            }
-           function checkAll(index){console.log(index)
+           function checkAll(index){
             t.value=""
             if(!arr[index].checked)checksIndex[index]=sum++
             const yArr=[]
