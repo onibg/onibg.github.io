@@ -64,10 +64,11 @@ xhr.onload=function(){
            var copyEle=number.appendChild(ele).cloneNode(true)//複製新的一個元素物件，拷貝所有屬性和值cloneNode()接受一個可選值為true或false的參數。true表示克隆元素和它的所有子節點，false表示克隆元素但不包含它的子節點。
            name.appendChild(copyEle)
            var arr=document.getElementsByClassName("chkBtn"),tbody=document.getElementsByTagName("tbody")[0]
-           for(let i=0,L=arr.length;i<L;i++)
+           const checksIndex=[]
+           for(var sum=0,L=arr.length;sum<L;sum++)
            {
-            arr[i].addEventListener("change",
-            function(){checkAll(i)})
+            checksIndex[i]=i
+            arr[i].addEventListener("change",function(){checkAll(i)})
            }
          /*{arr[i].addEventListener("change",
            function(e){
@@ -95,16 +96,21 @@ xhr.onload=function(){
                   'https://school.tc.edu.tw/tutor/tutor-absent-detail/get-student-data?start_date=2026-07-24&end_date=2027-01-31&select_stu_all=1&id='+student_id[index])
             })
            }
-           function checkAll(index){console.log(index);t.value=""
-           for(let y=0;y<tbody.children.length;y++)
-           {
-            for(let x=0,L=arr.length;x<L;x++)
+           function checkAll(index){
+            t.value=""
+            if(!arr[index].checked)checksIndex[index]=sum++
+            const yArr=[]
+            for(let y=0;y<tbody.children.length;y++)
             {
-             if(!arr[x].checked){t.value+=tbody.children[y].children[x].innerText+"\t"}
-            }t.value=t.value.slice(0,-1)+'\n'
-           }
-           t.select()
-           document.execCommand("copy")
+             checksIndex.forEach((value,x)=>{
+              if(!arr[x].checked){
+               yArr[value]=tbody.children[y].children[x].innerText
+              }
+             })
+             t.value+=yArr.filter(value=>value!==undefined).join('\t')+'\n'
+            }
+            t.select()
+            document.execCommand("copy")
            }//checkAll()
                      }
 }
